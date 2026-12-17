@@ -7,135 +7,137 @@
 <title>J.A.R.V.I.S.</title>
 
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-  margin: 0;
-  background: radial-gradient(circle, #102d39, #02080d 75%);
-  color: #b9faff;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(circle,#102c39,#02070d 70%);
+ color:#b9faff;
+ font-family:Arial,sans-serif;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
 }
 
-h1 {
-  letter-spacing: 12px;
-  font-size: 25px;
-  text-shadow: 0 0 15px #00eaff;
+h1{
+ letter-spacing:12px;
+ font-size:25px;
+ text-shadow:0 0 20px #00eaff;
+ margin-bottom:35px;
 }
 
-.reactor {
-  width: min(85vw, 390px);
-  aspect-ratio: 1;
-  position: relative;
-  display: grid;
-  place-items: center;
-  filter: drop-shadow(0 0 15px #00dfff);
-  --power: 1;
+.reactor{
+ width:min(82vw,370px);
+ aspect-ratio:1;
+ position:relative;
+ display:grid;
+ place-items:center;
+ filter:drop-shadow(0 0 15px #00dfff);
+ transition:transform .2s,filter .2s;
 }
 
-.ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 3px solid transparent;
+.ring{
+ position:absolute;
+ border-radius:50%;
+ border:3px solid transparent;
 }
 
-.ring.one {
-  inset: 2%;
-  border-top-color: #9cffff;
-  border-bottom-color: #00cce8;
-  animation: spin 12s linear infinite;
+.r1{
+ width:100%;height:100%;
+ border-top-color:#69faff;
+ border-bottom-color:#69faff;
+ border-left-color:#167b9b;
+ border-right-color:#167b9b;
+ animation:spin 12s linear infinite;
 }
 
-.ring.two {
-  inset: 9%;
-  border: 12px solid #087c99;
-  border-left-color: #b1ffff;
-  border-right-color: #00eaff;
-  animation: spin 7s linear infinite reverse;
-  box-shadow: inset 0 0 20px #00cfff, 0 0 20px #00cfff;
+.r2{
+ width:85%;height:85%;
+ border:8px dashed #35cce9;
+ animation:spinReverse 16s linear infinite;
 }
 
-.ring.three {
-  inset: 19%;
-  border: 3px dashed #7afaff;
-  animation: spin 18s linear infinite;
+.r3{
+ width:70%;height:70%;
+ border:3px solid #8affff;
+ box-shadow:inset 0 0 20px #00dfff,0 0 20px #00dfff;
+ animation:pulse 2s ease-in-out infinite;
 }
 
-.ring.four {
-  inset: 27%;
-  border: 5px solid #14dfff;
-  border-top-color: transparent;
-  animation: spin 4s linear infinite reverse;
+.r4{
+ width:57%;height:57%;
+ border:10px solid #167c9d;
+ border-left-color:#b9ffff;
+ border-right-color:#b9ffff;
+ animation:spin 7s linear infinite;
 }
 
-.core {
-  width: 43%;
-  height: 43%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #143b49, #020b12);
-  border: 2px solid #8fffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 30px #00dfff, inset 0 0 25px #00cfff;
-  text-align: center;
-  animation: breathe 3s ease-in-out infinite;
+.core{
+ width:43%;height:43%;
+ border-radius:50%;
+ background:radial-gradient(circle,#aaffff 0%,#21a9d0 20%,#06405e 65%,#00101c);
+ box-shadow:0 0 25px #00eaff,0 0 65px #00cfff;
+ display:grid;
+ place-items:center;
+ color:white;
+ font-size:13px;
+ font-weight:bold;
+ letter-spacing:3px;
+ text-shadow:0 0 10px white;
 }
 
-.core span {
-  font-size: clamp(17px, 5vw, 25px);
-  font-weight: bold;
-  letter-spacing: 3px;
-  text-shadow: 0 0 15px cyan;
+.reactor:before{
+ content:"";
+ position:absolute;
+ width:110%;height:110%;
+ border-radius:50%;
+ border:1px solid #35dfff;
+ opacity:.3;
+ animation:pulse 3s infinite;
 }
 
-.talking .ring.one { animation-duration: 2s; }
-.talking .ring.two { animation-duration: 1.5s; }
-.talking .ring.three { animation-duration: 3s; }
-.talking .ring.four { animation-duration: 1s; }
-.talking .core {
-  box-shadow: 0 0 65px #00eeff, inset 0 0 40px #00cfff;
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinReverse{to{transform:rotate(-360deg)}}
+@keyframes pulse{
+ 0%,100%{opacity:.55;scale:.98}
+ 50%{opacity:1;scale:1.04}
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+.status{
+ margin-top:35px;
+ font-size:13px;
+ letter-spacing:4px;
+ color:#66eaff;
+ text-shadow:0 0 10px #00cfff;
 }
 
-@keyframes breathe {
-  50% { transform: scale(1.06); }
+button{
+ margin-top:25px;
+ background:#063b50;
+ color:#b9faff;
+ border:1px solid #4beaff;
+ padding:14px 28px;
+ border-radius:30px;
+ font-size:15px;
+ letter-spacing:2px;
+ box-shadow:0 0 15px #00bfff;
 }
 
-.status {
-  margin: 25px;
-  color: #8defff;
-  letter-spacing: 3px;
-  font-size: 12px;
+button:active{background:#08718e}
+
+.talking .reactor{
+ transform:scale(1.07);
+ filter:drop-shadow(0 0 35px #00eaff);
 }
 
-button {
-  background: transparent;
-  border: 1px solid #00eaff;
-  color: #bafaff;
-  border-radius: 30px;
-  padding: 14px 28px;
-  font-size: 15px;
-  margin: 6px;
-  box-shadow: 0 0 15px #00aacc;
-}
+.talking .r1{animation-duration:2s}
+.talking .r2{animation-duration:3s}
+.talking .r3{animation-duration:.5s}
+.talking .r4{animation-duration:1.5s}
 
-button:active { background: #07536a; }
-
-#response {
-  text-align: center;
-  padding: 15px;
-  max-width: 90%;
-  min-height: 45px;
-}
 </style>
 </head>
 
@@ -144,85 +146,68 @@ button:active { background: #07536a; }
 <h1>J.A.R.V.I.S.</h1>
 
 <div class="reactor" id="reactor">
-  <div class="ring one"></div>
-  <div class="ring two"></div>
-  <div class="ring three"></div>
-  <div class="ring four"></div>
-  <div class="core"><span>J.A.R.V.I.S.</span></div>
+ <div class="ring r1"></div>
+ <div class="ring r2"></div>
+ <div class="ring r3"></div>
+ <div class="ring r4"></div>
+ <div class="core">J.A.R.V.I.S.</div>
 </div>
 
-<div class="status" id="status">SYSTEM ONLINE</div>
+<div class="status" id="status">
+ SYSTEM ONLINE
+</div>
 
-<button onclick="startListening()">AKTIVÉR MIKROFON</button>
-<button onclick="speak('God aften. Jeg er klar til at hjælpe dig.')">TEST STEMME</button>
-
-<div id="response">Awaiting your command, sir.</div>
+<button id="talk">ACTIVATE VOICE</button>
 
 <script>
-const reactor = document.getElementById("reactor");
-const statusText = document.getElementById("status");
-const response = document.getElementById("response");
+const status=document.getElementById("status");
+const talk=document.getElementById("talk");
 
-function speak(text) {
-  response.textContent = text;
-  reactor.classList.add("talking");
-  statusText.textContent = "JARVIS SPEAKING";
+function speak(text){
+ const voice=new SpeechSynthesisUtterance(text);
+ voice.lang="en-GB";
+ voice.rate=0.9;
+ voice.pitch=0.85;
 
-  const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = "en-GB";
-  speech.rate = 0.9;
-  speech.pitch = 0.85;
+ voice.onstart=()=>{
+  document.body.classList.add("talking");
+  status.textContent="JARVIS SPEAKING";
+ };
 
-  speech.onend = () => {
-    reactor.classList.remove("talking");
-    statusText.textContent = "SYSTEM ONLINE";
-  };
+ voice.onend=()=>{
+  document.body.classList.remove("talking");
+  status.textContent="SYSTEM ONLINE";
+ };
 
-  speechSynthesis.cancel();
-  speechSynthesis.speak(speech);
+ speechSynthesis.speak(voice);
 }
 
-function startListening() {
-  const Recognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+talk.onclick=()=>{
+ speak("Good evening. All systems are operational. How may I assist you?");
+};
 
-  if (!Recognition) {
-    response.textContent =
-      "Speech recognition is not supported in this browser.";
-    return;
-  }
+if("SpeechRecognition" in window || "webkitSpeechRecognition" in window){
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const recognition=new Recognition();
+ recognition.lang="da-DK";
 
-  const recognition = new Recognition();
-  recognition.lang = "da-DK";
-  recognition.continuous = false;
+ recognition.onstart=()=>{
+  status.textContent="LISTENING...";
+ };
 
-  statusText.textContent = "LISTENING...";
+ recognition.onresult=(event)=>{
+  const words=event.results[0][0].transcript;
+  status.textContent="YOU SAID: "+words.toUpperCase();
+  speak("I heard you say: "+words);
+ };
 
-  recognition.onresult = (event) => {
-    const words = event.results[0][0].transcript.toLowerCase();
-    response.textContent = "You said: " + words;
+ recognition.onerror=()=>{
+  status.textContent="SYSTEM ONLINE";
+ };
 
-    if (words.includes("jarvis")) {
-      speak("Yes, sir. How may I help you?");
-    } else {
-      speak("Jeg hørte dig. Sig Jarvis for at aktivere mig.");
-    }
-  };
-
-  recognition.onerror = () => {
-    statusText.textContent = "MICROPHONE ERROR";
-  };
-
-  recognition.onend = () => {
-    if (!reactor.classList.contains("talking")) {
-      statusText.textContent = "SYSTEM ONLINE";
-    }
-  };
-
-  recognition.start();
+ window.recognition=recognition;
 }
+
 </script>
-
 </body>
 </html>
