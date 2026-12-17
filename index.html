@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S.</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(circle, #102d39, #02080d 75%);
+  color: #b9faff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+h1 {
+  letter-spacing: 12px;
+  font-size: 25px;
+  text-shadow: 0 0 15px #00eaff;
+}
+
+.reactor {
+  width: min(85vw, 390px);
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 15px #00dfff);
+  --power: 1;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid transparent;
+}
+
+.ring.one {
+  inset: 2%;
+  border-top-color: #9cffff;
+  border-bottom-color: #00cce8;
+  animation: spin 12s linear infinite;
+}
+
+.ring.two {
+  inset: 9%;
+  border: 12px solid #087c99;
+  border-left-color: #b1ffff;
+  border-right-color: #00eaff;
+  animation: spin 7s linear infinite reverse;
+  box-shadow: inset 0 0 20px #00cfff, 0 0 20px #00cfff;
+}
+
+.ring.three {
+  inset: 19%;
+  border: 3px dashed #7afaff;
+  animation: spin 18s linear infinite;
+}
+
+.ring.four {
+  inset: 27%;
+  border: 5px solid #14dfff;
+  border-top-color: transparent;
+  animation: spin 4s linear infinite reverse;
+}
+
+.core {
+  width: 43%;
+  height: 43%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #143b49, #020b12);
+  border: 2px solid #8fffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px #00dfff, inset 0 0 25px #00cfff;
+  text-align: center;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.core span {
+  font-size: clamp(17px, 5vw, 25px);
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px cyan;
+}
+
+.talking .ring.one { animation-duration: 2s; }
+.talking .ring.two { animation-duration: 1.5s; }
+.talking .ring.three { animation-duration: 3s; }
+.talking .ring.four { animation-duration: 1s; }
+.talking .core {
+  box-shadow: 0 0 65px #00eeff, inset 0 0 40px #00cfff;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes breathe {
+  50% { transform: scale(1.06); }
+}
+
+.status {
+  margin: 25px;
+  color: #8defff;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+button {
+  background: transparent;
+  border: 1px solid #00eaff;
+  color: #bafaff;
+  border-radius: 30px;
+  padding: 14px 28px;
+  font-size: 15px;
+  margin: 6px;
+  box-shadow: 0 0 15px #00aacc;
+}
+
+button:active { background: #07536a; }
+
+#response {
+  text-align: center;
+  padding: 15px;
+  max-width: 90%;
+  min-height: 45px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>J.A.R.V.I.S.</h1>
+
+<div class="reactor" id="reactor">
+  <div class="ring one"></div>
+  <div class="ring two"></div>
+  <div class="ring three"></div>
+  <div class="ring four"></div>
+  <div class="core"><span>J.A.R.V.I.S.</span></div>
+</div>
+
+<div class="status" id="status">SYSTEM ONLINE</div>
+
+<button onclick="startListening()">AKTIVÉR MIKROFON</button>
+<button onclick="speak('God aften. Jeg er klar til at hjælpe dig.')">TEST STEMME</button>
+
+<div id="response">Awaiting your command, sir.</div>
+
+<script>
+const reactor = document.getElementById("reactor");
+const statusText = document.getElementById("status");
+const response = document.getElementById("response");
+
+function speak(text) {
+  response.textContent = text;
+  reactor.classList.add("talking");
+  statusText.textContent = "JARVIS SPEAKING";
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-GB";
+  speech.rate = 0.9;
+  speech.pitch = 0.85;
+
+  speech.onend = () => {
+    reactor.classList.remove("talking");
+    statusText.textContent = "SYSTEM ONLINE";
+  };
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(speech);
+}
+
+function startListening() {
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    response.textContent =
+      "Speech recognition is not supported in this browser.";
+    return;
+  }
+
+  const recognition = new Recognition();
+  recognition.lang = "da-DK";
+  recognition.continuous = false;
+
+  statusText.textContent = "LISTENING...";
+
+  recognition.onresult = (event) => {
+    const words = event.results[0][0].transcript.toLowerCase();
+    response.textContent = "You said: " + words;
+
+    if (words.includes("jarvis")) {
+      speak("Yes, sir. How may I help you?");
+    } else {
+      speak("Jeg hørte dig. Sig Jarvis for at aktivere mig.");
+    }
+  };
+
+  recognition.onerror = () => {
+    statusText.textContent = "MICROPHONE ERROR";
+  };
+
+  recognition.onend = () => {
+    if (!reactor.classList.contains("talking")) {
+      statusText.textContent = "SYSTEM ONLINE";
+    }
+  };
+
+  recognition.start();
+}
+</script>
+
+</body>
+</html>
